@@ -266,11 +266,8 @@ export const MAKING_OF_SECTIONS: MakingOfSection[] = [
             fr: "Trouver un imprimeur partenaire pour des ventes de grande envergure",
             en: "Finding a printing partner for larger-scale sales",
         },
-        image: "8-Photoshoot/Scenes/French/20260510_154700.jpg",
-        imageAlt: {
-            fr: "Tous les tiroirs des factions disposés côte à côte",
-            en: "All the faction drawers laid out side by side",
-        },
+        image: null,
+        imageAlt: { fr: "", en: "" },
         text: {
             fr: [
                 "Je n'ai pas la place chez moi pour imprimer en masse : la simple impression de 30 lots m'a pris des mois. Je cherche un imprimeur, idéalement proche de Paris, qui serait intéressé par le projet.",
