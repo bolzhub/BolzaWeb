@@ -69,6 +69,8 @@ const PROJECTS: ProjectData[] = [
         href: "/LifeDrawing",
         color: "#8a7862",
         previewImage: "/projects/life-drawing/cover.png", //getLatestLifeDrawingCover(),
+        imagePosition: "top",
+        // imagePositionX: "left",
     },
     {
         id: "tintin",
