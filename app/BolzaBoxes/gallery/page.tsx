@@ -28,13 +28,13 @@ export default async function GalleryPage({
 
     return (
         <main className="min-h-screen" style={{ backgroundColor: BACKGROUND }}>
-            <BolzaBoxesNav background={{ type: "fade", color: BACKGROUND }} />
+            <BolzaBoxesNav background={{ type: "solid", color: BACKGROUND }} />
             <div style={{ paddingTop: "var(--bolzaboxes-nav-height)" }}>
                 <GalleryAlbumBar
                     albums={[ALL_ALBUM, ...visible]}
                     active={active}
                     hrefBase="/BolzaBoxes/gallery"
-                    fadeColor={BACKGROUND}
+                    background={BACKGROUND}
                     theme="dark"
                     trailing={
                         editor && (

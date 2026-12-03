@@ -75,11 +75,13 @@ function BackgroundLayer({ src }: { src: string }) {
 export type NavBackground =
     | { type: "image"; src: string } // photo fixe derrière la barre, avec fondu en dessous
     | { type: "fade"; color: string } // couleur unie qui apparaît au défilement
+    | { type: "solid"; color: string } // couleur unie dès le haut de la page (fond de page de la même couleur)
     | { type: "transparent" }; // laisse voir le fond de la page
 
 export default function BolzaBoxesNav({ background = { type: "transparent" } }: { background?: NavBackground }) {
     const imageSrc = background.type === "image" ? background.src : null;
     const fadeColor = background.type === "fade" ? background.color : null;
+    const solidColor = background.type === "solid" ? background.color : null;
     const pathname = usePathname();
     const lang = useLang();
     const [open, setOpen] = useState(false);
@@ -125,6 +127,13 @@ export default function BolzaBoxesNav({ background = { type: "transparent" } }: 
                             opacity: scrollOpacity,
                             transition: "opacity 0.15s ease-out",
                         }}
+                    />
+                )}
+                {solidColor && (
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ backgroundColor: solidColor }}
                     />
                 )}
                 {imageSrc && <BackgroundLayer src={imageSrc} />}

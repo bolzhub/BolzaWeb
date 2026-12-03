@@ -24,13 +24,13 @@ export default async function GalleryEditPage({
 
     return (
         <main className="min-h-screen bg-cream pb-16">
-            <BolzaBoxesNav background={{ type: "fade", color: "#ece5d8" }} />
+            <BolzaBoxesNav background={{ type: "solid", color: "#ece5d8" }} />
             <div style={{ paddingTop: "var(--bolzaboxes-nav-height)" }}>
                 <GalleryAlbumBar
                     albums={GALLERY_ALBUMS.map((a) => ({ ...a, count: counts[a.slug] }))}
                     active={active}
                     hrefBase="/BolzaBoxes/gallery/edit"
-                    fadeColor="#ece5d8"
+                    background="#ece5d8"
                     trailing={<GalleryEditorActions album={active} />}
                 />
                 <GalleryEditor key={active} candidates={candidates} />

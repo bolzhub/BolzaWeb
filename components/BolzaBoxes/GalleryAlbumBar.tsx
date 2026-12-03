@@ -1,13 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useLang } from "@/lib/i18n/LanguageContext";
 
 export type AlbumTab = { slug: string; label: { en: string; fr: string }; count?: number };
-
-// Même seuil que le fondu de BolzaBoxesNav : la barre des albums s'opacifie en même temps qu'elle
-const FADE_THRESHOLD = 60;
 
 const THEMES = {
     light: {
@@ -25,40 +22,27 @@ const THEMES = {
 };
 
 // Onglets des albums, collés sous la barre de navigation pendant le défilement.
-// `fadeColor` : même couleur que le fondu de la navigation, pour que les deux barres n'en fassent qu'une.
+// `background` : même couleur unie que la navigation (type "solid") et que le fond de la page : les deux
+// barres n'en font qu'une, et rien ne transparaît dessous au début du défilement.
 export default function GalleryAlbumBar({
     albums,
     active,
     hrefBase,
-    fadeColor,
+    background,
     theme = "light",
     trailing,
 }: {
     albums: AlbumTab[];
     active: string;
     hrefBase: string;
-    fadeColor: string;
+    background: string;
     theme?: keyof typeof THEMES;
     trailing?: ReactNode;
 }) {
     const lang = useLang();
     const colors = THEMES[theme];
-    const [opacity, setOpacity] = useState(0);
-
-    useEffect(() => {
-        const update = () => setOpacity(Math.min(window.scrollY / FADE_THRESHOLD, 1));
-        update();
-        window.addEventListener("scroll", update, { passive: true });
-        return () => window.removeEventListener("scroll", update);
-    }, []);
-
     return (
-        <div className="sticky z-40" style={{ top: "var(--bolzaboxes-nav-height)" }}>
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{ backgroundColor: fadeColor, opacity, transition: "opacity 0.15s ease-out" }}
-            />
+        <div className="sticky z-40" style={{ top: "var(--bolzaboxes-nav-height)", backgroundColor: background }}>
             {/* w-max + mx-auto : centré quand tout tient, défilable depuis le premier onglet sinon */}
             <div className="relative overflow-x-auto px-3 py-2.5 [scrollbar-width:none] sm:px-4">
                 <div className="mx-auto flex w-max items-center gap-2">
