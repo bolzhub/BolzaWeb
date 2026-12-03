@@ -1,4 +1,4 @@
-// 🍄 Moteur d'Adiboubou (jeu de Thomas Bouchet) : portage fidèle de scripts/regles.py et scripts/rewind.py du dépôt bolzhub/adiboubou.
+// 🍄 Moteur d'Adiboubou (jeu de Thittho) : portage fidèle de scripts/regles.py et scripts/rewind.py du dépôt bolzhub/adiboubou.
 // Mêmes règles, même ordre de traitement, mêmes particularités (pour que les niveaux se jouent à l'identique).
 // Seules différences : un objet retiré du plateau (position -1, -1) n'occupe plus la case en bas à droite,
 // et un accès hors du plateau renvoie « rien » au lieu de faire planter le tour.
