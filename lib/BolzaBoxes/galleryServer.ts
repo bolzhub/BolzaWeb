@@ -177,7 +177,10 @@ function shuffle<T>(items: T[]): T[] {
 // Photos cochées d'un album, ou de tous (« all », mélangées à chaque visite)
 export async function getGalleryPhotos(slug: string): Promise<GalleryPhoto[]> {
     const selection = await readSelection();
-    const albums = slug === "all" ? GALLERY_ALBUMS : GALLERY_ALBUMS.filter((a) => a.slug === slug);
+    const albums =
+        slug === "all"
+            ? GALLERY_ALBUMS.filter((a) => a.inAll !== false)
+            : GALLERY_ALBUMS.filter((a) => a.slug === slug);
     const seen = new Set<string>();
     const images: DiskImage[] = [];
     for (const album of albums) {

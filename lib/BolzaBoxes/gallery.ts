@@ -2,15 +2,21 @@
 // Chaque album montre les images cochées dans l'éditeur (/BolzaBoxes/gallery/edit) parmi celles
 // de ses dossiers (sous-dossiers compris). Dossiers relatifs à Workshop/, écrits SANS leur numéro :
 // « Photoshoot/Scenes » trouve « 8-Photoshoot/Scenes » quelle que soit la numérotation du moment.
-// L'onglet « Tout » réunit, mélangées, les images cochées de tous les albums.
+// L'onglet « Tout » réunit, mélangées, les images cochées de tous les albums (sauf ceux marqués inAll: false).
 export type GalleryAlbum = {
     slug: string;
     label: { en: string; fr: string };
     dirs: string[];
+    inAll?: boolean; // false : album absent de l'onglet « Tout » (il garde son propre onglet)
 };
 
 export const GALLERY_ALBUMS: GalleryAlbum[] = [
-    { slug: "drawer-layouts", label: { en: "Drawer layouts", fr: "Agencement des tiroirs" }, dirs: ["Drawer_layouts"] },
+    {
+        slug: "drawer-layouts",
+        label: { en: "Drawer layouts", fr: "Agencement des tiroirs" },
+        dirs: ["Drawer_layouts"],
+        inAll: false, // pour l'instant
+    },
     { slug: "sketches", label: { en: "Sketches", fr: "Croquis" }, dirs: ["Side_art/Sketches"] },
     {
         slug: "game-box-layouts",
