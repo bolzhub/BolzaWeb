@@ -30,6 +30,7 @@ export default async function GalleryEditPage({
                     albums={GALLERY_ALBUMS.map((a) => ({ ...a, count: counts[a.slug] }))}
                     active={active}
                     hrefBase="/BolzaBoxes/gallery/edit"
+                    fadeColor="#ece5d8"
                     trailing={<GalleryEditorActions album={active} />}
                 />
                 <GalleryEditor key={active} candidates={candidates} />

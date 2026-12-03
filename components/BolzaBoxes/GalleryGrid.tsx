@@ -21,7 +21,7 @@ export default function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                             key={photo.thumb}
                             type="button"
                             onClick={() => setOpen(i)}
-                            className="relative max-w-full overflow-hidden bg-ink/10 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                            className="relative max-w-full overflow-hidden bg-white/5 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
                             style={{ flexGrow: ratio * 100, flexBasis: `calc(${ratio} * var(--row-h))` }}
                         >
                             <span className="block" style={{ paddingBottom: `${100 / ratio}%` }} />

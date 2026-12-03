@@ -129,25 +129,27 @@ export default function BolzaBoxesNav({ background = { type: "transparent" } }: 
                 )}
                 {imageSrc && <BackgroundLayer src={imageSrc} />}
 
+                {/* Grille 1fr / auto / 1fr : les liens sont au centre exact de l'écran (à partir de lg : en dessous, la place manque et c'est le menu ☰), quelle que soit
+                    la largeur du lapin à gauche et du sélecteur de langue à droite */}
                 <div
                     data-nav-row="bolzaboxes"
-                    className="relative flex items-center gap-3 px-4 py-3 md:gap-4 md:px-10 md:py-4"
+                    className="relative grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 py-3 md:gap-4 md:px-10 md:py-4"
                 >
-                    {/* Chaque élément porte sa propre bulle crème : lisible sur toutes les photos et couleurs de faction */}
-                    {/* Accueil BolzaBoxes : lapin seul, sur la photo. Ailleurs : dans une bulle crème */}
-                    {pathname === "/BolzaBoxes" ? (
-                        <Link href="/" className="flex shrink-0">
-                            <img src={LOGO_SOURCES.small} alt="Bolzano Crafts" className="h-10 md:h-12" />
-                        </Link>
-                    ) : (
-                        <div className={`${PILL} px-2.5 py-1.5`}>
-                            <HomeBunny body="#2b2200" tail="#e9ddaf" className="[&_svg]:h-7 md:[&_svg]:h-8" />
-                        </div>
-                    )}
+                    <div className="flex min-w-0 justify-start">
+                        {/* Chaque élément porte sa propre bulle crème : lisible sur toutes les photos et couleurs de faction */}
+                        {/* Accueil BolzaBoxes : lapin seul, sur la photo. Ailleurs : dans une bulle crème */}
+                        {pathname === "/BolzaBoxes" ? (
+                            <Link href="/" className="flex shrink-0">
+                                <img src={LOGO_SOURCES.small} alt="Bolzano Crafts" className="h-10 md:h-12" />
+                            </Link>
+                        ) : (
+                            <div className={`${PILL} px-2.5 py-1.5`}>
+                                <HomeBunny body="#2b2200" tail="#e9ddaf" className="[&_svg]:h-7 md:[&_svg]:h-8" />
+                            </div>
+                        )}
+                    </div>
 
-                    <div className="flex-1" aria-hidden="true" />
-
-                    <nav className={`${PILL} hidden md:flex items-center gap-5 px-5 py-2.5`}>
+                    <nav data-nav-center className={`${PILL} hidden lg:flex items-center gap-5 px-5 py-2.5`}>
                         {ALL_LINKS.map((link) => (
                             <NavLink
                                 key={link.href}
@@ -158,46 +160,46 @@ export default function BolzaBoxesNav({ background = { type: "transparent" } }: 
                         ))}
                     </nav>
 
-                    <div className="flex-1" aria-hidden="true" />
+                    <div className="col-start-3 flex min-w-0 items-center justify-end gap-3 md:gap-4">
+                        {/* « Langue » : distingue la langue du site du choix de version du jeu (sélecteur du bas) */}
+                        <LanguageSwitch theme={SWITCH_THEME} showLabel />
 
-                    {/* « Langue » : distingue la langue du site du choix de version du jeu (sélecteur du bas) */}
-                    <LanguageSwitch theme={SWITCH_THEME} showLabel />
-
-                    <button
-                        className={`${PILL} md:hidden flex h-10 w-10 items-center justify-center text-ink`}
-                        aria-label="Menu"
-                        aria-expanded={open}
-                        onClick={() => setOpen((v) => !v)}
-                    >
-                        <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
+                        <button
+                            className={`${PILL} lg:hidden flex h-10 w-10 items-center justify-center text-ink`}
+                            aria-label="Menu"
+                            aria-expanded={open}
+                            onClick={() => setOpen((v) => !v)}
                         >
-                            {open ? (
-                                <>
-                                    <line x1="6" y1="6" x2="18" y2="18" />
-                                    <line x1="18" y1="6" x2="6" y2="18" />
-                                </>
-                            ) : (
-                                <>
-                                    <line x1="3" y1="6" x2="21" y2="6" />
-                                    <line x1="3" y1="12" x2="21" y2="12" />
-                                    <line x1="3" y1="18" x2="21" y2="18" />
-                                </>
-                            )}
-                        </svg>
-                    </button>
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                            >
+                                {open ? (
+                                    <>
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                    </>
+                                ) : (
+                                    <>
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                        <line x1="3" y1="12" x2="21" y2="12" />
+                                        <line x1="3" y1="18" x2="21" y2="18" />
+                                    </>
+                                )}
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             {/* Menu portable : posé sous la barre, sans changer sa hauteur */}
             {open && (
-                <nav className="absolute right-4 top-full z-10 md:hidden flex flex-col items-end gap-4 rounded-2xl bg-cream/95 px-5 py-4 shadow-lg">
+                <nav className="absolute right-4 top-full z-10 lg:hidden flex flex-col items-end gap-4 rounded-2xl bg-cream/95 px-5 py-4 shadow-lg">
                     {ALL_LINKS.map((link) => (
                         <NavLink
                             key={link.href}

@@ -11,7 +11,8 @@ import { getLang } from "@/lib/i18n/server";
 export const dynamic = "force-dynamic";
 
 // Mur de photos par album (albums et dossiers : lib/BolzaBoxes/gallery.ts ; choix des photos : /BolzaBoxes/gallery/edit).
-// Pas de sélecteur de version, on défile librement.
+// Pas de sélecteur de version, on défile librement. Fond sombre, comme les galeries LifeDrawing.
+const BACKGROUND = "#1a1a1a";
 export default async function GalleryPage({
     searchParams,
 }: {
@@ -26,18 +27,20 @@ export default async function GalleryPage({
     const [photos, editor, lang] = await Promise.all([getGalleryPhotos(active), isGalleryEditor(), getLang()]);
 
     return (
-        <main className="min-h-screen bg-cream">
-            <BolzaBoxesNav background={{ type: "fade", color: "#ece5d8" }} />
+        <main className="min-h-screen" style={{ backgroundColor: BACKGROUND }}>
+            <BolzaBoxesNav background={{ type: "fade", color: BACKGROUND }} />
             <div style={{ paddingTop: "var(--bolzaboxes-nav-height)" }}>
                 <GalleryAlbumBar
                     albums={[ALL_ALBUM, ...visible]}
                     active={active}
                     hrefBase="/BolzaBoxes/gallery"
+                    fadeColor={BACKGROUND}
+                    theme="dark"
                     trailing={
                         editor && (
                             <Link
                                 href={`/BolzaBoxes/gallery/edit?album=${active === "all" ? GALLERY_ALBUMS[0].slug : active}`}
-                                className="shrink-0 whitespace-nowrap rounded-full border border-ink/30 px-4 py-1.5 text-sm text-ink hover:bg-ink/10"
+                                className="shrink-0 whitespace-nowrap rounded-full border border-cream/30 px-4 py-1.5 text-sm text-cream hover:bg-cream/10"
                             >
                                 {lang === "fr" ? "✎ Modifier" : "✎ Edit"}
                             </Link>

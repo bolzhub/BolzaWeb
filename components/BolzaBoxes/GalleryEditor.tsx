@@ -178,7 +178,7 @@ function Tile({
                 aria-checked={checked}
                 title={candidate.name}
                 onClick={() => onToggle([candidate.key], !checked)}
-                className={`absolute inset-0 transition ${checked ? "" : "opacity-35 grayscale"}`}
+                className="absolute inset-0"
             >
                 <img
                     src={candidate.thumb}
@@ -188,10 +188,17 @@ function Tile({
                     className="h-full w-full object-cover"
                 />
             </button>
+            {/* Photo toujours en pleines couleurs (pour bien juger) : une image cochée porte un cadre vert épais */}
             <span
                 aria-hidden
-                className={`pointer-events-none absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 text-sm font-bold ${
-                    checked ? "border-cream bg-ink text-cream" : "border-ink/60 bg-cream/80 text-transparent"
+                className={`pointer-events-none absolute inset-0 rounded-md transition ${
+                    checked ? "ring-[5px] ring-inset ring-[#2f7d4f]" : "ring-1 ring-inset ring-black/10"
+                }`}
+            />
+            <span
+                aria-hidden
+                className={`pointer-events-none absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 text-sm font-bold shadow ${
+                    checked ? "border-white bg-[#2f7d4f] text-white" : "border-ink/50 bg-white/85 text-transparent"
                 }`}
             >
                 ✓
