@@ -8,13 +8,13 @@ export const PROJECT_ROOT = "Projets/Root_BolzaBoxes";
 export const MEDIA = {
     // Grande image de l'accueil (et, en attendant, de Galerie et Making of)
     hero: {
-        international: "Workshop/9-Photoshoot/Scenes/signal-2026-05-10-161743_005.jpeg",
-        french: "Workshop/9-Photoshoot/Scenes/main.png",
+        international: "Workshop/9-Photoshoot/Scenes/French/signal-2026-05-10-161743_005.jpeg",
+        french: "Workshop/9-Photoshoot/Scenes/French/main.png",
     },
     // Image des blocs de présentation de l'accueil
     section: {
-        international: "Workshop/9-Photoshoot/Scenes/English_prototypes.jpg",
-        french: "Workshop/9-Photoshoot/Scenes/photo2.jpg",
+        international: "Workshop/9-Photoshoot/Scenes/International/English_prototypes.jpg",
+        french: "Workshop/9-Photoshoot/Scenes/French/photo2.jpg",
     },
     // Plan cliquable de la page Configurations
     boxesMap: {
@@ -23,7 +23,7 @@ export const MEDIA = {
     },
     // Dossier par défaut des pages Boîtes : Factions/<slug>/icon.svg et Factions/<slug>/<version>/<fichier>,
     // le fichier étant nommé <objet>-<vue>-<vitre>.<ext> (ex. box-full-glass.jpg, drawer-mesh-no-glass.glb)
-    factions: "Workshop/12-Website/Factions",
+    factions: "Workshop/13-Website/Factions",
 };
 
 // 🧩 Modèles 3D (STL du dossier Models/) affichés en vue Mesh et proposés au téléchargement.
@@ -145,9 +145,9 @@ const CONTAINERS: Record<"international" | "french", Record<string, string>> = {
     },
 };
 
-// 🎬 Vidéos de présentation (version française), réencodées pour le web depuis Workshop/11-Videos/Result/
+// 🎬 Vidéos de présentation (version française), réencodées pour le web depuis Workshop/12-Videos/Result/
 // (les .mov d'origine, à 11 Mbit/s, sont trop lourds pour être servis depuis la Pi)
-const VIDEOS = "Workshop/11-Videos/Web";
+const VIDEOS = "Workshop/12-Videos/Web";
 const FRENCH_VIDEOS: Record<string, string> = {
     cats: "Marquise_de_Cat.mp4",
     eyries: "Eyrie_Dynasties.mp4",
@@ -325,7 +325,7 @@ export const FACTION_FILES: Record<string, string> = {
     ...modelEntries(),
     ...videoEntries(),
     ...photoEntries(),
-    // "cats/international/box-full-glass": "Workshop/9-Photoshoot/Scenes/photo2.jpg",
+    // "cats/international/box-full-glass": "Workshop/9-Photoshoot/Scenes/French/photo2.jpg",
 };
 
 export function projectMediaUrl(relativePath: string, width?: number): string {
