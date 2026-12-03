@@ -21,7 +21,8 @@ export default function AlternatingSections() {
                             reversed ? "md:flex-row-reverse" : ""
                         } items-center bg-cream rounded-3xl overflow-hidden`}
                     >
-                        <div className="w-full md:w-1/4 aspect-square relative shrink-0">
+                        {/* md:self-stretch : quand le texte est plus haut que le carré, la photo occupe toute la hauteur de la carte */}
+                        <div className="w-full md:w-1/4 aspect-square relative shrink-0 md:self-stretch">
                             <img
                                 src={image}
                                 alt={section.imageAlt[lang]}
