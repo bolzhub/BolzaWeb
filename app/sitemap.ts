@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/LifeDrawing",
         "/RedFlags",
         "/HumanAway",
+        "/Adiboubou",
     ];
     return paths.map((path) => ({ url: `${BASE}${path}` }));
 }

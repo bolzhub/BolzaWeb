@@ -80,6 +80,13 @@ const PROJECTS: ProjectData[] = [
         imagePositionX: "right",
     },
     {
+        id: "adiboubou",
+        title: { en: "Adiboubou", fr: "Adiboubou" },
+        href: "/Adiboubou",
+        color: "#3b3026",
+        previewImage: "/projects/adiboubou/cover.png",
+    },
+    {
         id: "recommendations",
         title: { en: "Recommendations", fr: "Recommandations" },
         href: "/Recommendations",

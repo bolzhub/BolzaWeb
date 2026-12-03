@@ -38,6 +38,7 @@ const PAGES = ONLY ?? [
     "/RootBrainTeasers/assets/Factions/Cats",
     "/herodotus",
     "/HumanAway",
+    "/Adiboubou",
     "/BolzaBoxes",
     "/BolzaBoxes/configurations",
     "/BolzaBoxes/gallery",
