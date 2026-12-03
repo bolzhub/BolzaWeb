@@ -23,11 +23,6 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
         dirs: ["Filament_colors"],
     },
     {
-        slug: "configurations",
-        label: { en: "Configurations", fr: "Configurations" },
-        dirs: ["Photoshoot/Configurations"],
-    },
-    {
         slug: "homeland-unboxing",
         label: { en: "Homeland unboxing", fr: "Déballage de Homeland" },
         dirs: ["Photoshoot/Homeland_unboxing"],
