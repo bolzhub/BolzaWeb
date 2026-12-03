@@ -1,16 +1,52 @@
+import Link from "next/link";
 import BolzaBoxesNav from "@/components/BolzaBoxes/BolzaBoxesNav";
 import BolzaBoxesCredits from "@/components/BolzaBoxes/BolzaBoxesCredits";
+import GalleryAlbumBar from "@/components/BolzaBoxes/GalleryAlbumBar";
 import GalleryGrid from "@/components/BolzaBoxes/GalleryGrid";
-import { getGalleryPhotos } from "@/lib/BolzaBoxes/galleryServer";
+import { ALL_ALBUM, GALLERY_ALBUMS } from "@/lib/BolzaBoxes/gallery";
+import { getAlbumCounts, getGalleryPhotos } from "@/lib/BolzaBoxes/galleryServer";
+import { isGalleryEditor } from "@/lib/BolzaBoxes/galleryAuth";
+import { getLang } from "@/lib/i18n/server";
 
-// Simple mur de photos (liste dans lib/BolzaBoxes/gallery.ts) : pas de sélecteur de version, on défile librement
-export default async function GalleryPage() {
-    const photos = await getGalleryPhotos();
+export const dynamic = "force-dynamic";
+
+// Mur de photos par album (albums et dossiers : lib/BolzaBoxes/gallery.ts ; choix des photos : /BolzaBoxes/gallery/edit).
+// Pas de sélecteur de version, on défile librement.
+export default async function GalleryPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const { album } = await searchParams;
+    const counts = await getAlbumCounts();
+    // Les albums sans photo cochée n'apparaissent pas aux visiteurs
+    const visible = GALLERY_ALBUMS.filter((a) => counts[a.slug] > 0);
+    const active = typeof album === "string" && visible.some((a) => a.slug === album) ? album : ALL_ALBUM.slug;
+
+    const [photos, editor, lang] = await Promise.all([getGalleryPhotos(active), isGalleryEditor(), getLang()]);
+
     return (
         <main className="min-h-screen bg-cream">
             <BolzaBoxesNav background={{ type: "fade", color: "#ece5d8" }} />
-            <div className="px-1 pb-10 sm:px-2" style={{ paddingTop: "var(--bolzaboxes-nav-height)" }}>
-                <GalleryGrid photos={photos} />
+            <div style={{ paddingTop: "var(--bolzaboxes-nav-height)" }}>
+                <GalleryAlbumBar
+                    albums={[ALL_ALBUM, ...visible]}
+                    active={active}
+                    hrefBase="/BolzaBoxes/gallery"
+                    trailing={
+                        editor && (
+                            <Link
+                                href={`/BolzaBoxes/gallery/edit?album=${active === "all" ? GALLERY_ALBUMS[0].slug : active}`}
+                                className="shrink-0 whitespace-nowrap rounded-full border border-ink/30 px-4 py-1.5 text-sm text-ink hover:bg-ink/10"
+                            >
+                                {lang === "fr" ? "✎ Modifier" : "✎ Edit"}
+                            </Link>
+                        )
+                    }
+                />
+                <div className="px-1 pb-10 pt-1 sm:px-2">
+                    <GalleryGrid key={active} photos={photos} />
+                </div>
             </div>
             <BolzaBoxesCredits withSwitch={false} />
         </main>
