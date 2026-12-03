@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "redeploy": "npm run build && pm2 restart bolzaweb-prod",
+    "redeploy": "npm run build && pm2 restart bolzaweb-prod && (setsid nohup node scripts/prechauffer-images.mjs > /tmp/prechauffe-images.log 2>&1 &)",
+    "prechauffe": "node scripts/prechauffer-images.mjs",
     "format": "prettier --write app components lib",
     "check:nav": "node scripts/check-nav-alignment.mjs"
   },
