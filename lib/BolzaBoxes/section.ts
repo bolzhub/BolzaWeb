@@ -7,6 +7,12 @@ const SECTION_IMAGES = {
     french: projectMediaUrl(MEDIA.section.french, 1000),
 };
 
+// Photo commune aux deux versions (déjà carrée), chemin relatif à Workshop/
+const photo = (path: string) => {
+    const url = projectMediaUrl(`Workshop/${path}`, 1000);
+    return { imageInternational: url, imageFrench: url };
+};
+
 export type Section = {
     imageInternational: string;
     imageFrench: string;
@@ -27,9 +33,8 @@ export const SECTIONS: Section[] = [
         },
     },
     {
-        imageInternational: SECTION_IMAGES.international,
-        imageFrench: SECTION_IMAGES.french,
-        imageAlt: { en: "Photo 2", fr: "Photo 2" },
+        ...photo("13-Website/Sections/sleeves.jpg"),
+        imageAlt: { en: "Moles box with sleeved cards", fr: "Boîte des Taupes avec des cartes sous protège-cartes" },
         title: { en: "Sleeve compatible", fr: "Compatible avec les protège-cartes" },
         text: {
             en: "Official sleeves from Leder Games as well as common market ones. Fit in individual faction boxes and in the card rack.",
@@ -47,9 +52,8 @@ export const SECTIONS: Section[] = [
         },
     },
     {
-        imageInternational: SECTION_IMAGES.international,
-        imageFrench: SECTION_IMAGES.french,
-        imageAlt: { en: "Photo 4", fr: "Photo 4" },
+        ...photo("13-Website/Sections/stickers.jpg"),
+        imageAlt: { en: "Birds drawer with stickered pieces", fr: "Tiroir des Oiseaux avec des pièces autocollantes" },
         title: { en: "Stickers compatible", fr: "Compatible avec les autocollants" },
         text: {
             en: "Tested and proven with brand X. No, the holes are not too tight!",
@@ -97,9 +101,8 @@ export const SECTIONS: Section[] = [
         },
     },
     {
-        imageInternational: SECTION_IMAGES.international,
-        imageFrench: SECTION_IMAGES.french,
-        imageAlt: { en: "Photo 9", fr: "Photo 9" },
+        ...photo("5-Filament_colors/bambu_colors_grille.png"),
+        imageAlt: { en: "The 30 plastic colours used", fr: "Les 30 couleurs de plastique utilisées" },
         title: { en: "30 unique colors", fr: "30 couleurs uniques" },
         text: {
             en: "30 unique 3D printing plastics from the Bambu brand. They are recyclable.",
@@ -167,9 +170,8 @@ export const SECTIONS: Section[] = [
         },
     },
     {
-        imageInternational: SECTION_IMAGES.international,
-        imageFrench: SECTION_IMAGES.french,
-        imageAlt: { en: "Photo 10", fr: "Photo 10" },
+        ...photo("13-Website/Sections/root_connoisseur.png"),
+        imageAlt: { en: "233.7 hours of Root played on Steam", fr: "233,7 heures de Root jouées sur Steam" },
         title: { en: "Made by a Root connoisseur", fr: "Conçu par un connaisseur de Root" },
         text: {
             en: "I am a Root fan at core. I understand how the game works and what 'convenient storage' really means. Find me in the French community discords and sometimes playing tournaments!",
