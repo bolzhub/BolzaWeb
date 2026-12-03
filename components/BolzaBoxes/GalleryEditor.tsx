@@ -114,7 +114,8 @@ export default function GalleryEditor({ candidates }: { candidates: GalleryCandi
                         </span>
                         <BulkButtons keys={items.map((c) => c.key)} selected={selected} onChange={change} small />
                     </div>
-                    <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
+                    {/* Rangées justifiées comme la galerie : chaque image entière, dans ses vraies proportions */}
+                    <div className="flex flex-wrap gap-2 [--row-h:8rem] sm:[--row-h:11rem] after:content-[''] after:grow-[1000000]">
                         {items.map((c) => (
                             <Tile key={c.key} candidate={c} checked={selected.has(c.key)} onToggle={change} />
                         ))}
@@ -170,8 +171,13 @@ function Tile({
     checked: boolean;
     onToggle: (keys: string[], value: boolean) => void;
 }) {
+    const ratio = candidate.width / candidate.height;
     return (
-        <div className="group relative aspect-square overflow-hidden rounded-md bg-ink/10">
+        <div
+            className="group relative max-w-full overflow-hidden rounded-md bg-ink/10"
+            style={{ flexGrow: ratio * 100, flexBasis: `calc(${ratio} * var(--row-h))` }}
+        >
+            <span className="block" style={{ paddingBottom: `${100 / ratio}%` }} />
             <button
                 type="button"
                 role="checkbox"

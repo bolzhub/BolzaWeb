@@ -206,7 +206,10 @@ export async function getEditorCandidates(slug: string): Promise<GalleryCandidat
     const album = GALLERY_ALBUMS.find((a) => a.slug === slug);
     if (!album) return [];
     const selection = await readSelection();
-    return (await albumImages(album)).map((img) => {
+    // Dimensions réelles (en-têtes seulement, gardées en mémoire) : l'éditeur montre chaque image entière
+    const images = await albumImages(album);
+    const sizes = await Promise.all(images.map((img) => imageSize(img.abs)));
+    return images.map((img, i) => {
         const slash = img.rel.lastIndexOf("/");
         return {
             key: img.key,
@@ -215,6 +218,8 @@ export async function getEditorCandidates(slug: string): Promise<GalleryCandidat
             thumb: mediaUrl(img.rel, GALLERY_EDITOR_WIDTH),
             full: mediaUrl(img.rel, GALLERY_FULL_WIDTH),
             selected: selection.has(img.key),
+            width: sizes[i]?.width ?? 1,
+            height: sizes[i]?.height ?? 1,
         };
     });
 }

@@ -1,7 +1,7 @@
 // 🖼️ Albums de la page Galerie (/BolzaBoxes/gallery), dans l'ordre des onglets.
 // Chaque album montre les images cochées dans l'éditeur (/BolzaBoxes/gallery/edit) parmi celles
 // de ses dossiers (sous-dossiers compris). Dossiers relatifs à Workshop/, écrits SANS leur numéro :
-// « Photoshoot/Factions » trouve « 8-Photoshoot/Factions » quelle que soit la numérotation du moment.
+// « Photoshoot/Scenes » trouve « 8-Photoshoot/Scenes » quelle que soit la numérotation du moment.
 // L'onglet « Tout » réunit, mélangées, les images cochées de tous les albums.
 export type GalleryAlbum = {
     slug: string;
@@ -27,7 +27,6 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
         label: { en: "Configurations", fr: "Configurations" },
         dirs: ["Photoshoot/Configurations"],
     },
-    { slug: "factions", label: { en: "Factions", fr: "Factions" }, dirs: ["Photoshoot/Factions"] },
     {
         slug: "homeland-unboxing",
         label: { en: "Homeland unboxing", fr: "Déballage de Homeland" },
@@ -69,4 +68,6 @@ export type GalleryCandidate = {
     thumb: string;
     full: string;
     selected: boolean;
+    width: number;
+    height: number;
 };
