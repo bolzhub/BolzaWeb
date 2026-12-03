@@ -29,7 +29,7 @@ export default async function MakingOfPage() {
                                 {section.title[lang]}
                             </h2>
 
-                            {section.image ? (
+                            {section.image && (
                                 // Image entière, dans ses proportions d'origine
                                 <img
                                     src={projectMediaUrl(`Workshop/${section.image}`, MAKING_OF_IMAGE_WIDTH)}
@@ -38,19 +38,21 @@ export default async function MakingOfPage() {
                                     decoding="async"
                                     className="h-auto w-full rounded-2xl shadow-md"
                                 />
-                            ) : (
-                                <div className="flex aspect-[3/2] w-full items-center justify-center rounded-2xl border-2 border-dashed border-ink/25 text-ink/40">
-                                    {lang === "fr" ? "Image à venir" : "Image to come"}
-                                </div>
                             )}
 
                             <div
                                 className="mt-6 flex max-w-2xl flex-col gap-4 text-ink leading-relaxed md:mt-8"
                                 style={{ fontSize: "clamp(1rem, 1.4vw, 1.15rem)" }}
                             >
-                                {section.text[lang].map((paragraph, j) => (
-                                    <p key={j}>{paragraph}</p>
-                                ))}
+                                {section.text[lang].map((paragraph, j) => {
+                                    // *texte* : paragraphe en italique
+                                    const italic = /^\*.+\*$/.test(paragraph);
+                                    return (
+                                        <p key={j} className={italic ? "italic" : undefined}>
+                                            {italic ? paragraph.slice(1, -1) : paragraph}
+                                        </p>
+                                    );
+                                })}
                             </div>
                         </section>
                     ))}

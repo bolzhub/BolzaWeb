@@ -67,7 +67,7 @@ for (let i = 0; i < 60; i++) {
 
 // Pages dont les images sont listées dans le code : on reprend les adresses /api/media de la page elle-même
 // (vignettes et grandes versions de la Galerie, images d'accueil…)
-const PAGES = ["/BolzaBoxes", "/BolzaBoxes/gallery", "/BolzaBoxes/configurations"];
+const PAGES = ["/BolzaBoxes", "/BolzaBoxes/gallery", "/BolzaBoxes/configurations", "/BolzaBoxes/making-of"];
 for (const page of PAGES) {
     try {
         const html = (await (await fetch(SITE + page)).text()).replace(/\\u0026|&amp;/g, "&");
