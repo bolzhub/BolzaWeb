@@ -37,6 +37,11 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
     { slug: "stickers", label: { en: "Stickers", fr: "Stickers" }, dirs: ["Photoshoot/Stickers"] },
     { slug: "renders", label: { en: "Renders", fr: "Rendus" }, dirs: ["Renders"] },
     {
+        slug: "old-version",
+        label: { en: "Old version", fr: "Ancienne version" },
+        dirs: ["Archive/V1/Presentation"],
+    },
+    {
         slug: "other",
         label: { en: "Other", fr: "Autres" },
         dirs: ["Screenshots", "Printing", "PETG_order", "Drawings", "Photoshoot/Divers"],
