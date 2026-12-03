@@ -14,7 +14,7 @@ const PROJECT = "Projets/Root_BolzaBoxes";
 
 // Dossiers des pages BolzaBoxes et largeur demandée par le site (voir lib/BolzaBoxes/types.ts, IMAGE_WIDTH)
 const IMAGE_DIRS = [
-    ["Workshop/12-Website/Factions", 1600],
+    ["Workshop/13-Website/Factions", 1600],
     ["Workshop/9-Photoshoot/Factions/French", 1600],
 ];
 const MODEL_DIR = "Models";
@@ -63,6 +63,20 @@ for (let i = 0; i < 60; i++) {
         // pas encore prêt
     }
     await new Promise((r) => setTimeout(r, 2000));
+}
+
+// Pages dont les images sont listées dans le code : on reprend les adresses /api/media de la page elle-même
+// (vignettes et grandes versions de la Galerie, images d'accueil…)
+const PAGES = ["/BolzaBoxes", "/BolzaBoxes/gallery", "/BolzaBoxes/configurations"];
+for (const page of PAGES) {
+    try {
+        const html = (await (await fetch(SITE + page)).text()).replace(/\\u0026|&amp;/g, "&");
+        for (const m of new Set(html.match(/\/api\/media\/[^"'\\\s)]+\?(?:w=\d+|as=glb[^"'\\\s)]*)/g) ?? [])) {
+            urls.push(SITE + m);
+        }
+    } catch (err) {
+        console.error(`page ${page} : ${err.message}`);
+    }
 }
 
 let calcules = 0;

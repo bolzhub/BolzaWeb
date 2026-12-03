@@ -40,6 +40,7 @@ const PAGES = ONLY ?? [
     "/HumanAway",
     "/BolzaBoxes",
     "/BolzaBoxes/configurations",
+    "/BolzaBoxes/gallery",
     "/BolzaBoxes/boxes/cats",
 ];
 const LANGS = process.env.LANGS?.split(",") ?? ["en", "fr"];

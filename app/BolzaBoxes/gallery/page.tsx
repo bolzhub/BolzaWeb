@@ -1,19 +1,18 @@
-import BolzaBoxesShell from "@/components/BolzaBoxes/BolzaBoxesShell";
-import { HERO_IMAGES } from "@/lib/BolzaBoxes/heroImages";
-import { getLang } from "@/lib/i18n/server";
+import BolzaBoxesNav from "@/components/BolzaBoxes/BolzaBoxesNav";
+import BolzaBoxesCredits from "@/components/BolzaBoxes/BolzaBoxesCredits";
+import GalleryGrid from "@/components/BolzaBoxes/GalleryGrid";
+import { getGalleryPhotos } from "@/lib/BolzaBoxes/galleryServer";
 
+// Simple mur de photos (liste dans lib/BolzaBoxes/gallery.ts) : pas de sélecteur de version, on défile librement
 export default async function GalleryPage() {
-    const lang = await getLang();
+    const photos = await getGalleryPhotos();
     return (
-        <BolzaBoxesShell heroImages={HERO_IMAGES.gallery}>
-            <div className="min-h-screen flex items-center justify-center bg-cream">
-                <h1
-                    className="text-5xl md:text-7xl text-ink"
-                    style={{ fontFamily: "var(--font-playfair)", fontWeight: 700 }}
-                >
-                    {lang === "fr" ? "Galerie" : "Gallery"}
-                </h1>
+        <main className="min-h-screen bg-cream">
+            <BolzaBoxesNav background={{ type: "fade", color: "#ece5d8" }} />
+            <div className="px-1 pb-10 sm:px-2" style={{ paddingTop: "var(--bolzaboxes-nav-height)" }}>
+                <GalleryGrid photos={photos} />
             </div>
-        </BolzaBoxesShell>
+            <BolzaBoxesCredits withSwitch={false} />
+        </main>
     );
 }

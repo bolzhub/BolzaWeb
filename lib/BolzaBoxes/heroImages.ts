@@ -9,6 +9,5 @@ const home = {
 export const HERO_IMAGES = {
     home,
     // Provisoire : mêmes images que l'accueil, en attendant des photos dédiées
-    gallery: home,
     makingOf: home,
 };

@@ -6,15 +6,16 @@ export const LICENSE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
 export const REPO_URL = "https://github.com/bolzhub/Root-BolzaBoxes";
 
 // Remerciements et licence, repris du README du dépôt GitHub du projet.
-// Couleurs inversées (fond encre, texte crème) pour se détacher des blocs crème de la page
-export default function BolzaBoxesCredits() {
+// Couleurs inversées (fond encre, texte crème) pour se détacher des blocs crème de la page.
+// `withSwitch` : laisse la place du sélecteur de version, fixé en bas de l'écran
+export default function BolzaBoxesCredits({ withSwitch = true }: { withSwitch?: boolean }) {
     const fr = useLang() === "fr";
     const link = "underline underline-offset-2 hover:opacity-70";
 
     return (
         <footer
             className="mx-6 mb-6 rounded-3xl bg-ink px-8 py-8 text-cream md:mx-10 md:px-16"
-            style={{ marginBottom: "calc(var(--bolzaboxes-switch-zone) + 1rem)" }}
+            style={{ marginBottom: withSwitch ? "calc(var(--bolzaboxes-switch-zone) + 1rem)" : undefined }}
         >
             <div className="grid gap-8 md:grid-cols-2">
                 <section>
