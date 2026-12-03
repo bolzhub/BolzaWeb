@@ -9,6 +9,7 @@ import { PUBLIC_FOLDERS, PUBLIC_FILES } from "@/lib/media/publicFolders";
 import { DISK_ROOT } from "@/lib/media/config";
 import { stlToGlb } from "@/lib/media/stlToGlb";
 import { GLB_VERSION } from "@/lib/media/glbVersion";
+import { resolveLoose } from "@/lib/media/loosePath";
 
 // Versions réduites (?w=) des images, gardées sur disque pour n'être calculées qu'une fois
 const CACHE_DIR = process.env.MEDIA_CACHE_DIR ?? path.join(os.homedir(), "media-cache", "bolzaweb");
@@ -91,25 +92,32 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ path
     if (decoded.some((s) => s === null)) return notFound();
 
     const root = path.resolve(DISK_ROOT);
-    const resolved = path.resolve(root, decoded.join("/"));
+    let resolved = path.resolve(root, decoded.join("/"));
     if (!resolved.startsWith(root + path.sep)) return notFound();
 
     // La liste blanche est vérifiée sur le chemin réellement visé,
     // une fois les ".." résolus (et non sur le texte de l'URL).
-    const relativePath = path.relative(root, resolved).split(path.sep).join("/");
-
-    const isInAllowedFolder = PUBLIC_FOLDERS.some(
-        (folder) => relativePath === folder || relativePath.startsWith(folder + "/"),
-    );
-    const isAllowedFile = PUBLIC_FILES.includes(relativePath);
-
-    if (!isInAllowedFolder && !isAllowedFile) return notFound();
+    const isAllowed = (relative: string) =>
+        PUBLIC_FOLDERS.some((folder) => relative === folder || relative.startsWith(folder + "/")) ||
+        PUBLIC_FILES.includes(relative);
+    let relativePath = path.relative(root, resolved).split(path.sep).join("/");
+    if (!isAllowed(relativePath)) return notFound();
 
     let stat;
     try {
         stat = await fs.stat(resolved);
     } catch {
-        return notFound();
+        // Dossier renuméroté depuis (« 9-Photoshoot » devenu « 8-Photoshoot »…) : on retrouve le chemin réel
+        const loose = await resolveLoose(root, relativePath);
+        if (!loose || !loose.startsWith(root + path.sep)) return notFound();
+        resolved = loose;
+        relativePath = path.relative(root, resolved).split(path.sep).join("/");
+        if (!isAllowed(relativePath)) return notFound();
+        try {
+            stat = await fs.stat(resolved);
+        } catch {
+            return notFound();
+        }
     }
     if (!stat.isFile()) return notFound();
 

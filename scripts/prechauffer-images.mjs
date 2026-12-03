@@ -15,7 +15,7 @@ const PROJECT = "Projets/Root_BolzaBoxes";
 // Dossiers des pages BolzaBoxes et largeur demandée par le site (voir lib/BolzaBoxes/types.ts, IMAGE_WIDTH)
 const IMAGE_DIRS = [
     ["Workshop/13-Website/Factions", 1600],
-    ["Workshop/9-Photoshoot/Factions/French", 1600],
+    ["Workshop/8-Photoshoot/Factions/French", 1600],
 ];
 const MODEL_DIR = "Models";
 const IMAGE_EXT = /\.(jpe?g|png)$/i;

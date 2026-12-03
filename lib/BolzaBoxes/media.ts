@@ -8,13 +8,13 @@ export const PROJECT_ROOT = "Projets/Root_BolzaBoxes";
 export const MEDIA = {
     // Grande image de l'accueil (et, en attendant, de Galerie et Making of)
     hero: {
-        international: "Workshop/9-Photoshoot/Scenes/French/signal-2026-05-10-161743_005.jpeg",
-        french: "Workshop/9-Photoshoot/Scenes/French/main.png",
+        international: "Workshop/8-Photoshoot/Scenes/French/signal-2026-05-10-161743_005.jpeg",
+        french: "Workshop/8-Photoshoot/Scenes/French/main.png",
     },
     // Image des blocs de présentation de l'accueil
     section: {
-        international: "Workshop/9-Photoshoot/Scenes/International/English_prototypes.jpg",
-        french: "Workshop/9-Photoshoot/Scenes/French/photo2.jpg",
+        international: "Workshop/8-Photoshoot/Scenes/International/English_prototypes.jpg",
+        french: "Workshop/8-Photoshoot/Scenes/French/photo2.jpg",
     },
     // Plan cliquable de la page Configurations
     boxesMap: {
@@ -170,9 +170,9 @@ function videoEntries(): Record<string, string> {
     return entries;
 }
 
-// 📷 Photos de la version française avec vitre (séance du 27/11/2026), dans Workshop/9-Photoshoot/Factions/French/.
+// 📷 Photos de la version française avec vitre (séance du 27/11/2026), dans Workshop/8-Photoshoot/Factions/French/.
 // Par faction : "<objet>-<vue>" → nom du fichier sans .jpg (tiroir = tiroir principal ou Drawer 1 du Vagabond).
-const FRENCH_PHOTOS_DIR = "Workshop/9-Photoshoot/Factions/French";
+const FRENCH_PHOTOS_DIR = "Workshop/8-Photoshoot/Factions/French";
 const FRENCH_PHOTOS: Record<string, Record<string, string>> = {
     cats: {
         "box-full": "20261127_143628",
@@ -325,7 +325,7 @@ export const FACTION_FILES: Record<string, string> = {
     ...modelEntries(),
     ...videoEntries(),
     ...photoEntries(),
-    // "cats/international/box-full-glass": "Workshop/9-Photoshoot/Scenes/French/photo2.jpg",
+    // "cats/international/box-full-glass": "Workshop/8-Photoshoot/Scenes/French/photo2.jpg",
 };
 
 export function projectMediaUrl(relativePath: string, width?: number): string {
