@@ -3,7 +3,12 @@ const IMAGE_CLASS =
 
 export default function ImageTile({ src, alt, onClick }: { src: string; alt: string; onClick?: () => void }) {
     return (
-        <div className="relative w-full cursor-pointer" style={{ paddingTop: "100%" }} onClick={onClick}>
+        // hover:z-10 : la case survolée passe devant ses voisines, sinon l'image agrandie glisse sous la suivante
+        <div
+            className="relative w-full cursor-pointer hover:z-10 active:z-10"
+            style={{ paddingTop: "100%" }}
+            onClick={onClick}
+        >
             <div className="absolute inset-0 flex items-center justify-center">
                 <img src={src} alt={alt} className={IMAGE_CLASS} />
             </div>
