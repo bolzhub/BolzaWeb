@@ -18,7 +18,7 @@ export default function HomeGallery({ items }: { items: HomeItem[] }) {
         <main className="min-h-screen min-h-dvh m-0 bg-[#1a1a1a] overflow-x-clip">
             <LifeDrawingHeader title={lang === "fr" ? "Modèle vivant" : "Life Drawing"} />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 md:gap-x-10 gap-y-14 md:gap-y-16 p-8 md:p-16">
+            <div className="isolate grid grid-cols-1 md:grid-cols-3 gap-x-8 md:gap-x-10 gap-y-14 md:gap-y-16 p-8 md:p-16">
                 {items.map((item, i) => {
                     const name = localizeLifeDrawingName(item.name, lang);
                     const tile = (
