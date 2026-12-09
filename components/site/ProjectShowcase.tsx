@@ -155,7 +155,8 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
                             } as React.CSSProperties
                         }
                         onPointerEnter={(e) => {
-                            if (e.pointerType === "mouse") setActiveId(project.id);
+                            // souris et stylet survolent ; le doigt passe par le premier toucher (onClick)
+                            if (e.pointerType !== "touch") setActiveId(project.id);
                         }}
                     >
                         <Link
