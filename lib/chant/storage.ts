@@ -5,7 +5,7 @@ import path from "node:path";
 import { getFileInfo } from "./fileTypes";
 import type { SongFile, SongSummary } from "./types";
 
-export const CHANT_ROOT = path.resolve(process.env.CHANT_ROOT ?? "/mnt/Bolzananas/Nomade/Chant");
+export const CHANT_ROOT = path.resolve(process.env.CHANT_ROOT ?? "/mnt/Bolzananas/Crafts/Satchel/Chant");
 export const MAX_FILE_BYTES = 4 * 1024 * 1024 * 1024; // 4 Go par fichier
 
 const TAGS_FILE = path.join(CHANT_ROOT, ".chant-tags.json");

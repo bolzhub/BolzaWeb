@@ -1,9 +1,9 @@
 import { mediaUrl } from "@/lib/media/url";
 
 // 📁 Tous les fichiers du projet BolzaBoxes affichés par le site, en un seul endroit.
-// Chemins relatifs au dossier du projet : /mnt/Bolzananas/Atelier/Root_BolzaBoxes sur la Pi
-// (~/Atelier/Root_BolzaBoxes sur les autres machines). Après un déplacement de fichier, c'est ici qu'on corrige.
-export const PROJECT_ROOT = "Atelier/Root_BolzaBoxes";
+// Chemins relatifs au dossier du projet : /mnt/Bolzananas/Crafts/Workshop/Root_BolzaBoxes sur la Pi
+// (~/Crafts/Workshop/Root_BolzaBoxes sur les autres machines). Après un déplacement de fichier, c'est ici qu'on corrige.
+export const PROJECT_ROOT = "Crafts/Workshop/Root_BolzaBoxes";
 
 export const MEDIA = {
     // Grande image de l'accueil (et, en attendant, de Galerie et Making of)

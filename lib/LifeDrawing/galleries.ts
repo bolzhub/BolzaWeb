@@ -5,7 +5,7 @@ import { mediaUrl } from "@/lib/media/url";
 
 // Dessins récents (synchronisés sur tous les appareils) puis archives (seulement sur le disque de la Pi).
 // Les deux dossiers sont fusionnés et triés ensemble par numéro.
-const SOURCES = ["Chevalet/Life_Drawing", "Crafts/Life_Drawing"];
+const SOURCES = ["Crafts/Easel/Life_Drawing", "Crafts/Attic/Life_Drawing"];
 
 type Entry = { name: string; root: string; isDirectory: boolean; isFile: boolean };
 

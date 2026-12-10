@@ -4,7 +4,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 
 const SITE_ROOT =
-  "/mnt/Bolzananas/Crafts/XXXXXX Site Tintin 01 01 2013/monsitetintinmaven";
+  "/mnt/Bolzananas/Crafts/Attic/XXXXXX Site Tintin 01 01 2013/monsitetintinmaven";
 
 const URL_PREFIX = "/tintin";
 // Certaines anciennes pages remontent d'un ou deux dossiers de trop : on sert donc

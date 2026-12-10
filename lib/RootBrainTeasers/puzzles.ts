@@ -36,7 +36,7 @@ export type Puzzle = {
 
 // Lien de l'icône placée au début de la liste (assets pour créer ses propres puzzles)
 export const ASSETS_LINK = {
-    href: "/RootBrainTeasers/assets", // explorateur des fichiers de Crafts/Root_Brain_Teasers/Assets
+    href: "/RootBrainTeasers/assets", // explorateur des fichiers de Crafts/Attic/Root_Brain_Teasers/Assets
     label: { en: "Make your own", fr: "Crée les tiens" } as Localized,
     description: {
         en: "Download the assets and build your own puzzles.",
@@ -54,13 +54,13 @@ export const PUZZLES: Puzzle[] = [
         },
         files: {
             rules: {
-                en: "/api/media/Crafts/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_rules-English.pdf",
-                fr: "/api/media/Crafts/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_rules.pdf",
+                en: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_rules-English.pdf",
+                fr: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_rules.pdf",
             },
-            teaser: "/api/media/Crafts/Root_Brain_Teasers/CdF_2025/Rendu/puzzle.png",
+            teaser: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2025/Rendu/puzzle.png",
             solution: {
-                en: "/api/media/Crafts/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_solution-English.pdf",
-                fr: "/api/media/Crafts/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_solution.pdf",
+                en: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_solution-English.pdf",
+                fr: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2025/Rendu/puzzle_solution.pdf",
             },
         },
     },
@@ -73,8 +73,8 @@ export const PUZZLES: Puzzle[] = [
         },
         files: {
             rules: {
-                en: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_A/puzzle_rules-English.pdf",
-                fr: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_A/puzzle_rules.pdf",
+                en: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_A/puzzle_rules-English.pdf",
+                fr: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_A/puzzle_rules.pdf",
             },
         },
     },
@@ -87,13 +87,13 @@ export const PUZZLES: Puzzle[] = [
         },
         files: {
             rules: {
-                en: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_rules-English.pdf",
-                fr: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_rules.pdf",
+                en: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_rules-English.pdf",
+                fr: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_rules.pdf",
             },
-            teaser: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle.png",
+            teaser: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle.png",
             solution: {
-                en: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_solution-English.pdf",
-                fr: "/api/media/Crafts/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_solution.pdf",
+                en: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_solution-English.pdf",
+                fr: "/api/media/Crafts/Attic/Root_Brain_Teasers/CdF_2026/Puzzle_B/Rendu/puzzle_solution.pdf",
             },
         },
     },

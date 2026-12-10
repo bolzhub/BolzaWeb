@@ -4,8 +4,8 @@ import { DISK_ROOT } from "@/lib/media/config";
 import { mediaUrl } from "@/lib/media/url";
 
 // Ressources pour créer ses propres puzzles, parcourables dossier par dossier (comme un drive).
-// Le dossier est sur le disque de la Pi (hors synchronisation) ; il est public via Crafts/Root_Brain_Teasers.
-export const ASSETS_RELATIVE = "Crafts/Root_Brain_Teasers/Assets";
+// Le dossier est sur le disque de la Pi (hors synchronisation) ; il est public via Crafts/Attic/Root_Brain_Teasers.
+export const ASSETS_RELATIVE = "Crafts/Attic/Root_Brain_Teasers/Assets";
 export const ASSETS_ROUTE = "/RootBrainTeasers/assets";
 
 export type AssetCrumb = { name: string; href: string };
