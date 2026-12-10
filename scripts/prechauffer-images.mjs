@@ -10,7 +10,7 @@ import path from "node:path";
 
 const SITE = process.argv[2] ?? "http://localhost:3000";
 const DISK_ROOT = process.env.DISK_ROOT ?? "/mnt/Bolzananas";
-const PROJECT = "Projets/Root_BolzaBoxes";
+const PROJECT = "Atelier/Root_BolzaBoxes";
 
 // Dossiers des pages BolzaBoxes et largeur demandée par le site (voir lib/BolzaBoxes/types.ts, IMAGE_WIDTH)
 const IMAGE_DIRS = [

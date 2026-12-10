@@ -13,8 +13,8 @@ function safeDecode(s: string): string {
 }
 
 // Accepte :
-//  - "/api/media/Projets/..."   (tel que dans tes autres fichiers)
-//  - "Projets/..."              (chemin relatif à la racine du disque)
+//  - "/api/media/Atelier/..."   (tel que dans tes autres fichiers)
+//  - "Atelier/..."              (chemin relatif à la racine du disque)
 //  - "/og-image.png"            (fichier du dossier public/)
 //  - "https://..."              (lien externe)
 export function resolveImageSrc(path: string): string {
