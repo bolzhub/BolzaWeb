@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
             // ancien nom du sous-site (Life Drawing, ex-ADR)
             { source: "/ADR", destination: "/LifeDrawing", permanent: true },
             { source: "/ADR/:path*", destination: "/LifeDrawing/:path*", permanent: true },
+            // ancien nom du dossier du projet (Root_BolzaBoxes) : les liens directs vers les médias restent valables
+            {
+                source: "/api/media/Crafts/Workshop/Root_BolzaBoxes/:path*",
+                destination: "/api/media/Crafts/Workshop/RootBolzaBoxes/:path*",
+                permanent: true,
+            },
         ];
     },
 };
