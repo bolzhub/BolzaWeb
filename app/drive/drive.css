@@ -1,0 +1,239 @@
+/* Le drive reste clair même si l'appareil est en mode sombre */
+.drive-clair {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #1f1f1f;
+}
+.drive-impression {
+    display: none;
+}
+
+/* ---------- Documents ---------- */
+.drive-doc {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    min-height: 60vh;
+    overflow-wrap: anywhere;
+}
+.drive-doc > * + * {
+    margin-top: 0.6em;
+}
+.drive-doc :is(h1, h2, h3, h4) {
+    line-height: 1.25;
+    margin-top: 1.1em;
+}
+.drive-doc h1 {
+    font-size: 20pt;
+}
+.drive-doc h2 {
+    font-size: 16pt;
+}
+.drive-doc h3 {
+    font-size: 13.5pt;
+    color: #434343;
+}
+.drive-doc h4 {
+    font-size: 12pt;
+    color: #666;
+}
+.drive-doc > :first-child {
+    margin-top: 0;
+}
+.drive-doc ul:not([data-type="taskList"]) {
+    list-style: disc;
+    padding-left: 1.6em;
+}
+.drive-doc ul ul:not([data-type="taskList"]) {
+    list-style: circle;
+}
+.drive-doc ol {
+    list-style: decimal;
+    padding-left: 1.6em;
+}
+.drive-doc ul[data-type="taskList"] li {
+    display: flex;
+    gap: 0.6em;
+}
+.drive-doc ul[data-type="taskList"] li > div {
+    flex: 1;
+    min-width: 0;
+}
+.drive-doc ul[data-type="taskList"] input {
+    width: 1.05em;
+    height: 1.05em;
+    margin-top: 0.22em;
+    accent-color: #0b57d0;
+    cursor: pointer;
+}
+.drive-doc li[data-checked="true"] > div {
+    color: #80868b;
+    text-decoration: line-through;
+}
+.drive-doc a {
+    color: #0b57d0;
+    text-decoration: underline;
+}
+.drive-doc blockquote {
+    border-left: 3px solid #dadce0;
+    padding-left: 1em;
+    color: #5f6368;
+}
+.drive-doc code {
+    background: #f1f3f4;
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    font-size: 0.92em;
+}
+.drive-doc pre {
+    background: #f1f3f4;
+    border-radius: 8px;
+    padding: 0.8em 1em;
+    overflow-x: auto;
+}
+.drive-doc pre code {
+    background: none;
+    padding: 0;
+}
+.drive-doc hr {
+    border: 0;
+    border-top: 1px solid #bdc1c6;
+    margin: 1.4em 0;
+}
+.drive-doc hr.ProseMirror-selectednode {
+    border-top-color: #0b57d0;
+}
+.drive-doc mark {
+    color: inherit;
+}
+.drive-doc img {
+    max-width: 100%;
+    display: inline-block;
+}
+.drive-doc [data-resize-handle] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: #0b57d0;
+    opacity: 0;
+    z-index: 2;
+}
+.drive-doc [data-resize-container]:hover [data-resize-handle] {
+    opacity: 1;
+}
+.drive-doc .ProseMirror-selectednode img,
+.drive-doc img.ProseMirror-selectednode {
+    outline: 2px solid #0b57d0;
+}
+.drive-doc .tableWrapper {
+    overflow-x: auto;
+}
+.drive-doc table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+.drive-doc :is(td, th) {
+    border: 1px solid #bdc1c6;
+    padding: 5px 8px;
+    vertical-align: top;
+    position: relative;
+    text-align: left;
+}
+.drive-doc th {
+    background: #f1f3f4;
+}
+.drive-doc .selectedCell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(11 87 208 / 0.15);
+    pointer-events: none;
+}
+.drive-doc .column-resize-handle {
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #0b57d0;
+    pointer-events: none;
+}
+.drive-doc.resize-cursor {
+    cursor: col-resize;
+}
+.drive-doc .is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: #9aa0a6;
+    pointer-events: none;
+}
+/* Curseurs des autres personnes */
+.collaboration-carets__caret {
+    position: relative;
+    border-left: 1px solid;
+    border-right: 1px solid;
+    margin: 0 -1px;
+    pointer-events: none;
+    word-break: normal;
+}
+.collaboration-carets__label {
+    position: absolute;
+    top: -1.4em;
+    left: -1px;
+    padding: 1px 5px;
+    border-radius: 4px 4px 4px 0;
+    color: #fff;
+    font:
+        600 11px/1.3 Arial,
+        sans-serif;
+    white-space: nowrap;
+    user-select: none;
+}
+
+@media print {
+    .drive-ecran,
+    nextjs-portal {
+        display: none !important;
+    }
+    .drive-impression {
+        display: block;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    table.drive-impression {
+        display: table;
+    }
+    .drive-editeur {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+    .drive-feuille {
+        overflow: visible;
+        padding: 0;
+        background: none;
+    }
+    .drive-papier {
+        max-width: none;
+        min-height: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+    .drive-doc {
+        min-height: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .collaboration-carets__caret {
+        display: none;
+    }
+    .drive-doc :is(img, tr, blockquote) {
+        break-inside: avoid;
+    }
+    .drive-doc :is(h1, h2, h3, h4) {
+        break-after: avoid;
+    }
+}

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    // une seule copie de Yjs côté serveur : les documents du drive passent d'une route à l'autre
+    serverExternalPackages: ["yjs", "y-protocols"],
     async redirects() {
         return [
             // ancien nom du sous-site (When the human is away)
