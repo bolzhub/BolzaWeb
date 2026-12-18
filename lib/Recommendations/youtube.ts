@@ -132,6 +132,19 @@ export const YOUTUBE_SECTIONS: YoutubeSection[] = [
         ],
     },
     {
+        title: { en: "How to Animate", fr: "Apprendre l'animation" },
+        items: [
+            {
+                title: "LA VOLIÈRE - GOBELINS",
+                url: "https://www.youtube.com/watch?v=w4AfgN1mNsk",
+                description: {
+                    en: "Graduation short film from GOBELINS, the Paris animation school. A good look at what the craft can become.",
+                    fr: "Court-métrage de fin d'études de GOBELINS, l'école d'animation parisienne. Un bon aperçu de ce que le métier peut donner.",
+                },
+            },
+        ],
+    },
+    {
         title: { en: "How to Graphic Design", fr: "Apprendre le graphisme" },
         items: [
             {
