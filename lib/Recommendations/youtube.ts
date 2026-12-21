@@ -257,6 +257,16 @@ export const YOUTUBE_SECTIONS: YoutubeSection[] = [
         ],
     },
     {
+        title: { en: "How to Choose a Screen Protector", fr: "Comment choisir une protection d'écran" },
+        items: [
+            {
+                title: "Best And Worst Screen Protectors For Samsung Galaxy S25 Ultra - HighTechCheck",
+                url: "https://www.youtube.com/watch?v=BBA0N9uu3VA",
+                description: { en: "", fr: "" },
+            },
+        ],
+    },
+    {
         title: { en: "How to Selfhost", fr: "Apprendre l'auto-hébergement" },
         items: [
             {
