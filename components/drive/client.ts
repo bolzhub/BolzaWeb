@@ -45,6 +45,8 @@ export const fais = async <T = { ok: true }>(action: string, jeton: string | und
 
 export const lienFichier = (jeton: string | undefined, f: string, telecharger = false) =>
     url("fichier", jeton, { f, telecharger: telecharger ? "1" : undefined });
+// dernier document ouvert par le propriétaire sur cet appareil (voir Reprise)
+export const DERNIER = "drive-dernier";
 export const lienEditeur = (jeton: string | undefined, f: string) =>
     `/drive/editer?${new URLSearchParams({ ...(jeton ? { p: jeton } : {}), f })}`;
 export function telecharge(jeton: string | undefined, l: Pick<Element, "chemin" | "dossier">[]) {

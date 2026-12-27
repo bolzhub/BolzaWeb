@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { estCollab, genreDe, nomAffiche } from "@/lib/drive/genres";
 import type { Role } from "@/lib/drive/types";
-import { fais, lienEditeur, telecharge } from "./client";
+import { DERNIER, fais, lienEditeur, telecharge } from "./client";
 import { Icone, IconeGenre } from "./icones";
 import Partager from "./Partager";
 import { Bouton, BoutonIcone, Demande, useMenu, type LigneMenu } from "./ui";
@@ -48,6 +48,11 @@ export default function Editeur({
         document.title = nom;
         if (ou !== chemin) history.replaceState(null, "", lienEditeur(jeton, ou));
     }, [nom, ou, chemin, jeton]);
+    useEffect(() => {
+        if (jeton) return;
+        if (!erreur) localStorage.setItem(DERNIER, ou);
+        else if (localStorage.getItem(DERNIER) === ou) localStorage.removeItem(DERNIER);
+    }, [ou, jeton, erreur]);
     const retour = jeton
         ? `/drive/p/${jeton}${dossier ? `?d=${encodeURIComponent(dossier)}` : ""}`
         : `/drive${dossier ? `?d=${encodeURIComponent(dossier)}` : ""}`;
